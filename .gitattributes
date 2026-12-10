@@ -1,0 +1,4 @@
+# Shell scripts must keep LF endings or Linux containers/shells fail on Windows checkouts
+*.sh text eol=lf
+backend/entrypoint.sh text eol=lf
+*.ps1 text eol=crlf

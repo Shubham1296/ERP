@@ -6,6 +6,19 @@ FastAPI + React + PostgreSQL + RabbitMQ, fully containerised. **One command star
 docker compose up --build
 ```
 
+## Quick start (installs Docker for you)
+
+One script per OS. It installs Docker + Docker Compose **only if they are missing** (an existing install is detected and left alone), makes sure the daemon is running, then builds and starts this project **and the sibling ERP project if it sits next to it** (`erp` + `erp2`).
+
+| OS | Command |
+|---|---|
+| macOS / Ubuntu / Debian | `./scripts/setup.sh` |
+| Windows 10/11 (PowerShell) | `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1` |
+
+Options: `--only-this` / `-OnlyThis` (just this project) · `--install-only` / `-InstallOnly` (install Docker, start nothing). Safe to re-run any time.
+
+What to expect: **macOS** uses Homebrew if present (else the official Docker Desktop installer; asks for your password and may show a one-time permission prompt) · **Ubuntu/Debian** adds Docker's official apt repo and installs Docker Engine + the Compose plugin (uses `sudo`; you're added to the `docker` group, which applies at next login) · **Windows** installs Docker Desktop via winget (or the official installer), asks for Administrator (UAC), and enables WSL 2 if needed, which requires one **restart**; then run the script again.
+
 | Service | URL | Notes |
 |---|---|---|
 | **App (React)** | http://localhost:3200 | nginx serves the SPA and proxies `/api` to the backend |
