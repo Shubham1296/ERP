@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { can, fullName } from "../api";
 import { useAuth } from "../auth";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Layout() {
   const { user, logout } = useAuth();
@@ -25,6 +26,7 @@ export default function Layout() {
         </nav>
         <div className="who">
           <span>{fullName(user)} <span className={`badge role-${user.role.code}`}>{user.role.name}</span></span>
+          <ThemeToggle />
           <button className="btn ghost" onClick={async () => { await logout(); navigate("/login"); }}>Sign out</button>
         </div>
       </header>

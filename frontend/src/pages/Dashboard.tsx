@@ -17,15 +17,15 @@ export default function Dashboard() {
         <h2>Your details</h2>
         <dl className="grid">
           <Item label="Full name">{fullName(user)}</Item>
-          <Item label="E-mail">{user.email}</Item>
+          <Item label="E-mail"><span className="mono">{user.email}</span></Item>
           <Item label="Role"><span className={`badge role-${user.role.code}`}>{user.role.name}</span></Item>
           <Item label="Location">{user.location.name} ({user.location.code})</Item>
           <Item label="Team">{user.team.name} ({user.team.code})</Item>
           <Item label="Account status"><span className={`badge status-${user.status}`}>{user.status}</span></Item>
-          <Item label="User ID">{user.id}</Item>
-          <Item label="Last sign-in">{fmtDate(user.last_login_at)}</Item>
-          <Item label="Password changed">{fmtDate(user.password_changed_at)}</Item>
-          <Item label="Member since">{fmtDate(user.created_at)}</Item>
+          <Item label="User ID"><span className="mono">{user.id}</span></Item>
+          <Item label="Last sign-in"><span className="mono">{fmtDate(user.last_login_at)}</span></Item>
+          <Item label="Password changed"><span className="mono">{fmtDate(user.password_changed_at)}</span></Item>
+          <Item label="Member since"><span className="mono">{fmtDate(user.created_at)}</span></Item>
         </dl>
       </section>
       <section className="card">

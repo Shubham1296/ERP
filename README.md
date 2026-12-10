@@ -28,6 +28,8 @@ All demo accounts share the password **`Demo@Pass123!`**.
 
 `<loc>` ∈ `us, in, eu, au` and `<team>` ∈ `ar, epa, pri` – one manager and one user for **every** location × team combination (25 accounts). The login page has click-to-fill shortcuts.
 
+**Themes:** light (*Warm Alabaster*) and dark (*Obsidian Nocturne*) – follows the OS, toggle in the header; tokens in `DESIGN.md`.
+
 ## What you can do
 * **Sign in / out**, server-side session revocation, 5-strike lockout (15 min), rate-limited endpoints.
 * **Forgot / reset password** – e-mail is queued on RabbitMQ and sent by a worker (view it in Mailpit).
