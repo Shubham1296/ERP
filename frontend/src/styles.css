@@ -77,6 +77,13 @@ input, select, textarea { caret-color: var(--accent); }
 .auth-card > :nth-child(4) { animation-delay: .4s; } .auth-card > :nth-child(5) { animation-delay: .47s; } .auth-card > :nth-child(n+6) { animation-delay: .54s; }
 .auth-brand { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.4rem; font-weight: 600; letter-spacing: -0.01em; }
 .auth-card h1 { margin-bottom: .35rem; } .auth-card form { margin-top: 1.1rem; }
+/* small touches: the mark draws itself in; a failed sign-in nudges the error banner */
+.auth-brand .logo path { stroke-dasharray: 1; animation: draw 1.2s var(--out) .3s both; }
+.auth-brand .logo-body { animation-name: draw, fill-in; animation-duration: 1.2s, .6s; animation-delay: .3s, 1.1s; animation-fill-mode: both; }
+.auth-card .alert.error { animation: shake .42s var(--out) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fill-in { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
 @keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes glow-in { from { opacity: 0; } to { opacity: 1; } }
