@@ -2,9 +2,9 @@ export default function Pager({ page, pageSize, total, onChange }: { page: numbe
   const pages = Math.max(1, Math.ceil(total / pageSize));
   return (
     <div className="pager">
-      <span className="muted">{total} result{total === 1 ? "" : "s"}</span>
+      <span className="muted">{total.toLocaleString()} result{total === 1 ? "" : "s"}</span>
       <button className="btn ghost" disabled={page <= 1} onClick={() => onChange(page - 1)}>‹ Prev</button>
-      <span>Page {page} of {pages}</span>
+      <span>Page {page.toLocaleString()} of {pages.toLocaleString()}</span>
       <button className="btn ghost" disabled={page >= pages} onClick={() => onChange(page + 1)}>Next ›</button>
     </div>
   );

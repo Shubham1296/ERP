@@ -1,6 +1,6 @@
 # DESIGN.md — two themes, one component set
 
-`<html data-theme="dark|light">`. Default follows the OS (`prefers-color-scheme`); a toggle in the top bar / auth screens switches it and the choice is remembered (`localStorage`, guarded). `/theme-init.js` applies it before first paint; it is an external file so the nginx CSP stays `script-src 'self'`. All colours are CSS variables in `frontend/src/styles.css`.
+`<html data-theme="dark|light">`. **Obsidian dark is the default regardless of OS setting** (it is the product's identity); light is an explicit, remembered choice. A toggle in the top bar / auth screens switches it and the choice is remembered (`localStorage`, guarded). `/theme-init.js` applies it before first paint; it is an external file so the nginx CSP stays `script-src 'self'`. All colours are CSS variables in `frontend/src/styles.css`.
 
 ## Light — Warm Editorial Minimalism / Tactile Alabaster
 Calm, authoritative, airy yet structured. References: Stripe, Mercury, Apple, Kinfolk.
@@ -23,15 +23,19 @@ High-contrast, precise, glowing focal points. References: Linear, Raycast, Verce
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#000000` | pure obsidian |
-| `--surface` | `#0a0a0c` | cards, tables |
-| `--border` | `#1a1a24` | 1px borders replace shadows |
-| `--text` / `--muted` | `#f8fafc` / `#64748b` | |
-| `--accent` | `#a855f7` | focus, active, CTA text |
+| `--bg` | `#000000` | pure obsidian, zero tint |
+| `--surface` / `--surface-2` | `#09080e` / `#100e19` | purple-black panels / raised + hover |
+| `--recessed` | `#050409` | inputs |
+| `--border` / `--border-strong` | `#1e1b30` / `#342f57` | 1px edges carry the structure |
+| `--text` / `--muted` | `#f6f4ff` / `#8e89ab` | lavender-tinted, never neutral grey |
+| `--accent` / `--accent-text` | `#a855f7` / `#c9a0fb` | fills & focus / links & active labels |
 | `--accent-tint` | `rgba(168,85,247,.15)` | ambient glow behind header / active panels |
 | `--ok` `--warn` `--danger` | `#4ade80` `#fbbf24` `#f87171` | data states |
 
-Depth: borders only. Space: dense — 8px radius, 34px rows, compact padding. Type: Inter 700 tracking-tight headings · JetBrains Mono data. Motion: `cubic-bezier(0.16, 1, 0.3, 1)`.
+Depth: borders + a 1px inner top highlight; the primary button alone carries a purple glow. Space: dense — 6px radius, 34px controls, 36px rows. Type: Inter 700 tracking-tight headings · JetBrains Mono data. Motion: `cubic-bezier(0.16, 1, 0.3, 1)`.
 
 ## Shared rules
-Primary CTA = solid plum with white text (light) / glow-tinted with purple text (dark). Status and data are always mono. Interactive focus always shows a 2px accent outline. Motion is disabled under `prefers-reduced-motion`.
+Primary CTA = solid plum with white text (light) / solid orchid `#a855f7` with obsidian text (dark). Status and data are always mono. Interactive focus always shows a 2px accent outline. Motion is disabled under `prefers-reduced-motion`.
+
+## Login entrance (the one authored motion moment)
+Card resolves from `opacity 0 / translateY 18px / blur 8px` over 0.95s; its children stagger in 70ms apart (`cubic-bezier(0.16,1,0.3,1)`); a purple radial glow and a masked dot grid fade up behind it. Content is fully visible if animation is unavailable; reduced-motion collapses all durations.

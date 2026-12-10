@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { can, fullName } from "../api";
 import { useAuth } from "../auth";
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Layout() {
@@ -18,7 +19,7 @@ export default function Layout() {
   return (
     <div className="shell">
       <header className="topbar">
-        <strong className="brand">ERP Portal</strong>
+        <strong className="brand"><Logo />ERP Portal</strong>
         <nav aria-label="Main">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.end}>{l.label}</NavLink>
